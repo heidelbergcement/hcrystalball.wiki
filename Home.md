@@ -44,9 +44,9 @@ This section highlights advantages, disadvantages, and problems, according to ou
 * uses abc
 
 #### Problems of HCrystalball:
-* higher-order operations are not well-designed or consistent **example would help to see the point**
-* lack of iloc support **(see above)**
-* interface is unintuitive in the univariate case **HCrystalball intention is as close compatibility with sklearn as possible with one exception - leveraging pandas as the main data interface instead of NumPy, this design decision leads to the natural choice of having X in two-dimensions (pandas dataframe) and y pandas series (1D NumPy is also supported) as input for fit and having X (dataframe) for the predict method. This implies an empty data frame with datetime index in the univariate case. HCrystalball in the past supported also just one input for fit and integer (horizon) for predict method for the univariate case, but over time experience showed that using more generic form
+* higher-order operations are not well-designed or consistent - **example would help to see the point**
+* lack of iloc support - **(see above)**
+* interface is unintuitive in the univariate case - **HCrystalball intention is as close compatibility with sklearn as possible with one exception - leveraging pandas as the main data interface instead of NumPy, this design decision leads to the natural choice of having X in two-dimensions (pandas dataframe) and y pandas series (1D NumPy is also supported) as input for fit and having X (dataframe) for the predict method. This implies an empty data frame with datetime index in the univariate case. HCrystalball in the past supported also just one input for fit and integer (horizon) for predict method for the univariate case, but over time experience showed that using more generic interface leads to better modeling experience (no need to change interface after adding one column, frequent usage of many exogenous variables, less error-prone and cleaner implementations, direct compatibility with the whole sklearn ecosystem...). The design decision to stick with sklearn API also demonstrates our intention to address primarily the ML community rather than a more traditional statistical community around statsmodels).**
 
 #### Problems of both:
 * does not consistently cover both univariate, multivariate use well - user frustration in at least one sub-case
@@ -71,13 +71,13 @@ where:
 
 The differences are mainly in expected type:
 
-| variable | sktime | HCrystalball |
-| --- | --- | --- |
-| `y_past` |  pandas series | pandas DataFrame |
-| `horizon` in `fit` |  integer sequence | not supported (instead fitting is moved to predict in cases where `horizon` is required for fitting) |
-| `horizon` in `predict` |  integer sequence | empty DataFrame with loc indices |
-| `x_past` |  pandas DataFrame (experimental) | pandas DataFrame |
-| `x_future` |  pandas DataFrame (experimental) | pandas DataFrame |
+| variable | sktime | HCrystalball | HCrystalball comments
+| --- | --- | --- | --- |
+| `y_past` |  pandas series | pandas DataFrame | pandas series (on wrapper level)  |
+| `horizon` in `fit` |  integer sequence | not supported (instead fitting is moved to predict in cases where `horizon` is required for fitting) | in order to follow sklearn API we agreed to stick with original fit and predict signature (fitting in the predict is also done in i.e. KNN implementation in sklearn) | 
+| `horizon` in `predict` |  integer sequence | empty DataFrame with loc indices | (see above)
+| `x_past` |  pandas DataFrame (experimental) | pandas DataFrame | pandas DataFrame
+| `x_future` |  pandas DataFrame (experimental) | pandas DataFrame | pandas DataFrame
 
 
 ## Proposed way forward
@@ -90,7 +90,7 @@ The interface differences suggest:
 ### Requirements for a unified interface
 
 More precisely, a "good" consensus interface should satisfy the following requirements:
-* support for *both* series and DataFrames as inputs/outputs
+* support for *both* series and DataFrames as inputs/outputs. **We prefer just one way how to do things, as sklearn expects 2D for X, this wouldn't allow us to leverage the whole sklearn ecosystem directly **
 * support for *both* `loc` and `iloc` indexing
 * support for exogeneous variables
 * `horizon` can be passed in `fit`
