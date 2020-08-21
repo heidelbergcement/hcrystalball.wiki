@@ -1,4 +1,4 @@
-A comparison of `sktime` and `HCrystalball` API designs for forecasting, and proposed way forward.
+A comparison of `sktime` and `HCrystalball` API designs for forecasting, and proposed way forward by sktime updated with `HCrystalball` comments.
 
 ## Design comparison
 
