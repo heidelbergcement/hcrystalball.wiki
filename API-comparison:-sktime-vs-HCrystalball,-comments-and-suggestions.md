@@ -90,8 +90,8 @@ The interface differences suggest:
 More precisely, a "good" consensus interface should satisfy the following requirements:
 * support for *both* series and DataFrames as inputs/outputs. - **We prefer just one way how to do things, as sklearn expects 2D for X, passing pandas series wouldn't allow us to leverage the whole sklearn ecosystem directly, two types of interfaces usually led to ambiguities in other established packages (pandas) and maintenance overhead in a long run**
 * support for *both* `loc` and `iloc` indexing - **agree (see above)**
-* support for exogeneous variables **agree**
-* `horizon` can be passed in `fit`**this breaks sklearn API we would like to keep (2D X, 1D y)**
+* support for exogeneous variables - **agree**
+* `horizon` can be passed in `fit` - **horizon is controlled by X passed to predict method in HCrystalball and the additional horizon parameter introduces ambiguity**
 * consistent typing in higher-order motifs including composition, wrappers, reduction (inherits from resultant type class, components passed in constructor) **open to hear more and improve**
 
 
