@@ -90,11 +90,11 @@ The interface differences suggest:
 ### Requirements for a unified interface
 
 More precisely, a "good" consensus interface should satisfy the following requirements:
-* support for *both* series and DataFrames as inputs/outputs. **We prefer just one way how to do things, as sklearn expects 2D for X, this wouldn't allow us to leverage the whole sklearn ecosystem directly **
-* support for *both* `loc` and `iloc` indexing
-* support for exogeneous variables
-* `horizon` can be passed in `fit`
-* consistent typing in higher-order motifs including composition, wrappers, reduction (inherits from resultant type class, components passed in constructor)
+* support for *both* series and DataFrames as inputs/outputs. - **We prefer just one way how to do things, as sklearn expects 2D for X, passing pandas series wouldn't allow us to leverage the whole sklearn ecosystem directly, two types of interfaces usually led to ambiguities in other established packages (pandas) and maintenance overhead in a long run**
+* support for *both* `loc` and `iloc` indexing - **agree (see above)**
+* support for exogeneous variables **agree**
+* `horizon` can be passed in `fit`**this breaks sklearn API we would like to keep (2D X, 1D y)**
+* consistent typing in higher-order motifs including composition, wrappers, reduction (inherits from resultant type class, components passed in constructor) **open to hear more and improve**
 
 
 ### Way of working, forward
@@ -104,8 +104,9 @@ We therefore suggest:
 * This unified interface should satisfy the requirements outlined above
 * `HCrystalball` becomes an `affiliated` package of `sktime` (means: compatible interface) - displayed on the landing page with other affiliated and coordinated packages
 * `HCrystalball` specifies a scope and roadmaps, e.g., adapters to advanced forecasters with major package dependencies?
-* individual `HCrystalball` team members are acknowledged as contributors to `sktime`, insofar they ontribute to the re-factor
-* optionally, Heidelberg Cement is acknowledged as a contributing organisation to `sktime` post-refactor, pending approval of Heidelberg Cement comms
+* individual `HCrystalball` team members are acknowledged as contributors to `sktime`, insofar they contribute to the re-factor
+* optionally, Heidelberg Cement is acknowledged as a contributing organization to `sktime` post-refactor, pending approval of Heidelberg Cement comms
+
 
 
 ### Proposed API re-design principles
@@ -127,3 +128,5 @@ The consensus could be as follows:
 There may be an additional flag for whether `loc` or `iloc` indices are used.
 
 The low-level design could look similar to [this](https://github.com/alan-turing-institute/sktime/wiki/Design-proposal:-forecasting-API-re-work-including-support-for-datetime-indices), though the linked proposal is mainly concerned with support or `datetime`.
+
+**If common agreement about API interfaces will be met we can further coordinate our development roadmaps otherwise we would like to stay in touch and possibly introduce common wrapper for sktime forecasters**
