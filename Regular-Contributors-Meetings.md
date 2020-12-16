@@ -19,4 +19,4 @@ Attendees: Michal Chromčák, Pavel Křížek, Markus Löning
 1. Detrend and deseasonalize transformers
     - Problem: Tree-based models do not cope well with unseen range, which is often a case of series with a strong trend.
     - Next steps
-        - Have a look at `sktime`'s [implementation] of detrenders (https://www.sktime.org/en/latest/examples/01_forecasting.html#Tuning) and whether to re-use it or do a custom implementation
+        - Have a look at `sktime`'s [implementation of detrenders](https://www.sktime.org/en/latest/examples/01_forecasting.html#Tuning) and whether to re-use it or do a custom implementation
