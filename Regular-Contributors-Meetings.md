@@ -1,3 +1,21 @@
+# 2021-01-27
+Attendees: Michal Chromčák, Pavel Křížek, Jan Therhaag
+## Agenda
+1. Usage in non-daily data
+    - @Pavel to write issues
+    - The current implementation of `HolidayTransformer` does not support different than daily frequency - let's add it     
+        - Aggregation of daily data to e.g. monthly data
+            - Resample to daily, add holidays, aggregate back
+        - Minute data
+            - Resample to daily, add holidays, fill back
+    - Do not restrict the `SeasonalityTransformer` just to the daily data
+        - Similar to `HolidayTransformer` approach
+        - Introduce features for hours etc.
+1. During model selection, models are always re-fit. In some use-cases, this is very costly and just update of data vs. refit could help
+    - @Pavel to write the exploratory issue
+1. Minimal data length does not fail silently for `SklearnWrapper` in the model selection
+    - @Michal to write the issue
+
 # 2020-16-12
 Attendees: Michal Chromčák, Pavel Křížek, Markus Löning
 ## Agenda
